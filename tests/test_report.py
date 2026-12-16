@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sqlite3
 import tempfile
 import unittest
@@ -82,9 +83,14 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn('<body class="light"', page)
 
     def test_html_no_external_assets(self):
+        # The Geist font (loaded from Google Fonts) is the only external asset;
+        # everything else, CSS and JS included, is inline in the one file.
         page = build_report(self.info)
-        for marker in ("<link", 'src="http', "@import"):
+        for marker in ('src="http', "@import"):
             self.assertNotIn(marker, page)
+        for href in re.findall(r'<link[^>]+href="([^"]+)"', page):
+            host = href.split("//")[-1].split("/")[0]
+            self.assertIn(host, ("fonts.googleapis.com", "fonts.gstatic.com"), href)
 
     def test_html_contains_schema_and_sample(self):
         page = build_report(self.info)
