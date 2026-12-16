@@ -121,6 +121,98 @@ tbody tr:last-child td{border-bottom:none}
 .null{color:var(--muted);font-style:italic}
 .scroll{overflow-x:auto}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:16px}
+
+/* ---- Codifyre AI · Rieelo theme -------------------------------------------
+   Design tokens lifted from rieelo.webflow.io: warm canvas, flat surfaces,
+   tight display type, pill controls, brand yellow #fece00 and pink #f0466e.
+   Appended after each dashboard's own CSS so it wins on equal specificity.
+   Dark stays the default; body.light carries the site's light palette.
+   -------------------------------------------------------------------------- */
+:root{
+  --bg:#0e0e0e; --panel:#171717; --panel-2:#1f1f1f; --panel2:#1f1f1f;
+  --surface:#171717; --canvas:#0e0e0e;
+  --border:#2a2a2a; --border-subtle:#232323;
+  --text:#f6f6f4; --muted:#a3a3a3;
+  --accent:#fece00; --accent-ink:#0e0e0e; --accent-soft:rgba(254,206,0,.14);
+  --brand:#fece00; --brand-pink:#f0466e;
+  --ok:#34d399; --warn:#fece00; --bad:#f0466e;
+  --high:#f0466e; --medium:#fece00; --low:#a3a3a3;
+  --radius-card:16px; --radius-pill:999px; --radius-sm:10px;
+  --shadow:none;
+  --font-sans:"Geist","Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body.light{
+  --bg:#f6f6f4; --panel:#ffffff; --panel-2:#f0f0ee; --panel2:#f0f0ee;
+  --surface:#ffffff; --canvas:#f6f6f4;
+  --border:#e4e4e2; --border-subtle:#ececea;
+  --text:#0e0e0e; --muted:#6b6b6b;
+  --accent:#fece00; --accent-ink:#0e0e0e; --accent-soft:rgba(254,206,0,.22);
+  --brand:#fece00; --brand-pink:#f0466e;
+  --ok:#0f9d63; --warn:#b58a00; --bad:#d92d55;
+  --high:#d92d55; --medium:#b58a00; --low:#6b6b6b;
+  --shadow:none;
+}
+html,body{background:var(--bg);}
+body{
+  font-family:var(--font-sans); font-size:15px; line-height:1.5; letter-spacing:-.01em;
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.brand-name{font-family:var(--font-sans);}
+h1{font-size:clamp(1.75rem,3.4vw,2.6rem); font-weight:600; letter-spacing:-.035em; line-height:1.06; margin:0 0 6px;}
+section>h2,section h2{font-size:1.0625rem; font-weight:600; letter-spacing:-.015em; text-transform:none; color:var(--text); margin:0 0 12px;}
+h3{font-size:1rem; font-weight:600; letter-spacing:-.01em;}
+p,li,td,th,label,span{letter-spacing:inherit;}
+.sub,.brand-sub,.card .n,.card .k,.muted,.note{color:var(--muted);}
+.brand-name{font-weight:600; letter-spacing:-.02em;}
+.logo{border-radius:10px; background:var(--brand); color:#0e0e0e; font-weight:700;}
+.topbar{border-bottom:1px solid var(--border-subtle);}
+a{color:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:var(--border);}
+a:hover{text-decoration-color:var(--accent); text-decoration-thickness:2px;}
+.card,.panel,.group,.issue,.day,.stat{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-card); box-shadow:none;
+}
+.card{padding:18px 20px;}
+.card .k{font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em;}
+.card .v{font-size:1.75rem; font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:6px;}
+.card .n{font-size:12.5px; margin-top:2px;}
+.grid{gap:14px;}
+.toggle,.btn,button.toggle{
+  border:1px solid var(--border); background:var(--panel); color:var(--text);
+  border-radius:var(--radius-pill); padding:9px 18px; font-size:13px; font-weight:500;
+  font-family:inherit; cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease;
+}
+.toggle:hover,.btn:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+.toggle:active{transform:translateY(1px);}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px;}
+table{border-collapse:collapse;}
+th{
+  background:transparent; color:var(--muted); font-size:11px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.08em; border-bottom:1px solid var(--border);
+  padding:10px 12px;
+}
+td{border-bottom:1px solid var(--border-subtle); padding:11px 12px;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--panel-2);}
+.badge,.chip,.tag{
+  border-radius:var(--radius-pill); font-size:11px; font-weight:600; letter-spacing:.04em;
+  text-transform:uppercase; padding:3px 10px; border:1px solid transparent;
+}
+.badge.high{background:rgba(240,70,110,.14); color:var(--high); border-color:rgba(240,70,110,.28);}
+.badge.medium{background:rgba(254,206,0,.16); color:var(--medium); border-color:rgba(254,206,0,.34);}
+.badge.low{background:var(--panel-2); color:var(--muted); border-color:var(--border);}
+.chip{background:var(--panel-2); border-color:var(--border); color:var(--text); text-transform:none; letter-spacing:0;}
+.tag,.badge.type{background:var(--accent-soft); color:var(--text); border-color:rgba(254,206,0,.4); text-transform:none; letter-spacing:0;}
+.mono,code,pre,.file .path{font-family:var(--font-mono);}
+.track,.bar,.meter{border-radius:var(--radius-pill); background:var(--panel-2);}
+.track>i,.bar>i,.meter>i{border-radius:var(--radius-pill);}
+footer{border-top:1px solid var(--border-subtle); color:var(--muted); font-size:12.5px;}
+.dot{border-radius:50%;}
+.empty,.empty-state{color:var(--muted);}
+.score{background:var(--panel-2);}
+.score-num{font-weight:600; letter-spacing:-.04em;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important;}}
 """
 
 _JS = """
