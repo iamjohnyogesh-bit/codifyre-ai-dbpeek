@@ -89,7 +89,7 @@ orders  [table, 4 rows, 4 columns]
 | `--table NAME` | only show this table or view |
 | `--sample N` | sample rows per table (default 5, `0` to skip) |
 | `--json` | machine-readable result |
-| `--html FILE` | write a self-contained HTML dashboard |
+| `--html FILE` | write a single-file HTML dashboard |
 | `--quiet` | print nothing on success |
 
 Exit codes: `0` the file was inspected, `2` it could not be opened as a SQLite
@@ -97,11 +97,16 @@ database or an argument was invalid.
 
 ## The HTML dashboard
 
-`--html report.html` writes one self-contained file: cards for file size, table
-and view counts, total rows, integrity, foreign-key violations and health, then
-one panel per table with its columns, indexes, references and sample rows. Dark by
-default with a light toggle remembered in `localStorage` inside a `try/catch`. No
-CDN, no fonts, no build step.
+`--html report.html` writes one file: cards for file size, table and view counts,
+total rows, integrity, foreign-key violations and health, then one panel per table
+with its columns, indexes, references and sample rows.
+
+Light by default with a dark toggle remembered in `localStorage` inside a
+`try/catch`. All CSS and JavaScript is inline; the only external request is the
+Geist font from Google Fonts, which falls back to the system sans stack offline.
+No build step.
+
+Live sample: <https://iamjohnyogesh-bit.github.io/codifyre-ai-dbpeek/>
 
 ## What it reads
 
